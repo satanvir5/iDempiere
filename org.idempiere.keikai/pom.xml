@@ -13,51 +13,26 @@
 
 	<build>
 		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-dependency-plugin</artifactId>
-				<executions>
-					<execution>
-						<phase>validate</phase>
-						<goals>
-							<goal>copy</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-								<artifactItem>
-									<groupId>io.keikai</groupId>
-									<artifactId>keikai-oss</artifactId>
-									<version>5.0.0.1.zk10</version>
-								</artifactItem>
-								<artifactItem>
-									<groupId>io.keikai</groupId>
-									<artifactId>keikai-model-oss</artifactId>
-									<version>5.0.0.1.zk10</version>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.zkoss.poi</groupId>
-									<artifactId>zpoi</artifactId>
-									<version>3.9.16</version>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.apache.poi</groupId>
-									<artifactId>ooxml-schemas</artifactId>
-									<version>1.4</version>
-								</artifactItem>
-								<artifactItem>
-								    <groupId>org.apache.xmlbeans</groupId>
-								    <artifactId>xmlbeans</artifactId>
-								    <version>3.0.2</version>
-								</artifactItem>								
-							</artifactItems>
-							<outputDirectory>lib</outputDirectory>
-							<stripVersion>true</stripVersion>
-							<overWriteReleases>true</overWriteReleases>
-							<overWriteSnapshots>true</overWriteSnapshots>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
 	</build>
 </project>
