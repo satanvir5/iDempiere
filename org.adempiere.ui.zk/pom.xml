@@ -12,51 +12,26 @@
 	<build>
     <sourceDirectory>WEB-INF/src</sourceDirectory>
 		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-dependency-plugin</artifactId>
-				<executions>
-					<execution>
-						<phase>validate</phase>
-						<goals>
-							<goal>copy</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-								<artifactItem>
-									<groupId>org.outerj.daisy</groupId>
-									<artifactId>daisydiff</artifactId>
-									<version>1.2.2-atlassian-hosted</version>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.zkoss.zkforge</groupId>
-									<artifactId>ckez</artifactId>
-									<version>4.18.0.0</version>
-								</artifactItem>
-								<artifactItem>
-									<groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
-									<artifactId>owasp-java-html-sanitizer</artifactId>
-									<version>20260101.1</version>
-								</artifactItem>
-								<artifactItem>
-								    <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
-								    <artifactId>java8-shim</artifactId>
-								    <version>20260101.1</version>
-								</artifactItem>
-								<artifactItem>
-								    <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
-								    <artifactId>java10-shim</artifactId>
-								    <version>20260101.1</version>
-								</artifactItem>
-							</artifactItems>
-							<outputDirectory>lib</outputDirectory>
-							<stripVersion>true</stripVersion>
-							<overWriteReleases>true</overWriteReleases>
-							<overWriteSnapshots>true</overWriteSnapshots>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
 	</build>
 </project>
